@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Worker {
+  id     Int    @id @default(autoincrement())
+  name   String
+  status Int    @default(0)
+  shard  Int    @default(0)
+
+  Shift Shift[]
+}
+
+model Workplace {
+  id       Int    @id @default(autoincrement())
+  name     String
+  status   Int    @default(0)
+  location String
+  shard    Int    @default(0)
+
+  shifts Shift[]
+}
+
+model Shift {
+  id          Int       @id @default(autoincrement())
+  createdAt   DateTime  @default(now()) @map("created_at")
+  startAt     DateTime  @map("start_at")
+  endAt       DateTime  @map("end_at")
+  jobType     String    @map("job_type")
+  workplaceId Int       @map("workplace_id")
+  workerId    Int?      @map("worker_id")
+  shard       Int       @default(0)
+  cancelledAt DateTime? @map("cancelled_at")
+
+  worker    Worker?   @relation(fields: [workerId], references: [id])
+  workplace Workplace @relation(fields: [workplaceId], references: [id])
+}
