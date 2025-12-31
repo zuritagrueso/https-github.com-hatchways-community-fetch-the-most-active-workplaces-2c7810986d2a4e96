@@ -4,7 +4,7 @@ interface WorkerShifts {
   shifts: number[]; // Maintained as an array to support multiple shifts
 }
 
-// 2. Data set
+// 2. Data set new variable
 const workers: WorkerShifts[] = [
   { name: "Dmitri David", shifts: [10] }, 
   { name: "Chike Williams", shifts: [7] },
@@ -24,7 +24,7 @@ async function getShiftsAsync(): Promise<string> {
  * 4. Main Execution
  */
 async function getShifts() {
-  console.log("-- Initializing Request --");
+  console.log(" Initializing Request ");
   
   try {
     const jsonResponse = await getShiftsAsync();
